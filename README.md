@@ -1,217 +1,103 @@
-# LearnSmart - Plateforme de Révision Intelligente
+# LearnSmart
 
-LearnSmart est une plateforme web moderne d'apprentissage qui utilise des techniques scientifiquement prouvées comme la répétition espacée, les flashcards et la méthode Pomodoro pour optimiser l'apprentissage et la mémorisation.
+Application d'apprentissage avec flashcards utilisant l'algorithme de répétition espacée pour optimiser la mémorisation.
 
-## 🚀 Fonctionnalités
+## Fonctionnalités
 
-### ✨ Fonctionnalités principales
-- **Flashcards intelligentes** avec algorithme de répétition espacée (SM-2)
-- **Export/Import CSV** pour la portabilité des données
-- **Notifications push** pour les rappels de révision (fonctionnalité simplifiée)
-- **Timer Pomodoro** pour la gestion du temps d'étude
-- **Système d'authentification** avec rôles utilisateur (étudiant/admin)
-- **Tableau de bord** avec statistiques et suivi des progrès
-- **Interface responsive** adaptée mobile et desktop
-- **Panneau d'administration** pour la gestion des utilisateurs
-- **Interface responsive** optimisée pour tous les appareils
+- ✨ **Flashcards intelligentes** avec algorithme de répétition espacée
+- ⏰ **Timer Pomodoro** intégré pour les sessions d'étude
+- 📊 **Tableau de bord** avec statistiques de progression
+- 🔐 **Authentification** via Supabase
+- 📱 **Notifications push** pour les révisions
+- 📁 **Import/Export** des flashcards au format CSV
+- 🎨 **Interface moderne** et responsive
 
-### 🏗️ Architecture technique
-- **Frontend** : React avec TypeScript, Tailwind CSS v4
-- **Backend** : Supabase Edge Functions avec Hono
-- **Base de données** : PostgreSQL (via Supabase)
-- **Authentification** : Supabase Auth
-- **Architecture** : MVC avec APIs RESTful
-- **Tests** : Prêt pour les tests unitaires
-- **Déploiement** : Figma Make (avec possibilité d'export)
+## Installation locale
 
-## 📋 Prérequis
-
-- Navigateur web moderne (Chrome, Firefox, Safari, Edge)
-- Connexion internet stable
-- Compte Supabase configuré (pour l'administrateur)
-
-## 🛠️ Installation
-
-### Option 1 : Utilisation directe (Recommandée)
-L'application est déjà déployée et fonctionnelle dans Figma Make. Aucune installation supplémentaire n'est requise.
-
-### Option 2 : Installation locale (Développement)
+1. **Cloner le projet**
 ```bash
-# Cloner le repository
-git clone [URL_DU_REPOSITORY]
+git clone <repository-url>
 cd learnsmart
+```
 
-# Installer les dépendances
+2. **Installer les dépendances**
+```bash
 npm install
+```
 
-# Configurer les variables d'environnement
-cp .env.example .env.local
-# Éditer .env.local avec vos clés Supabase
+3. **Configuration Supabase**
+```bash
+cp .env.example .env
+```
+Remplissez les variables d'environnement avec vos clés Supabase.
 
-# Lancer le serveur de développement
+4. **Lancer le serveur de développement**
+```bash
 npm run dev
 ```
 
-## 📚 Guide d'utilisation
+5. **Build pour la production**
+```bash
+npm run build
+```
 
-### Pour les Étudiants
-
-#### 1. Inscription et connexion
-1. Visitez la page d'accueil
-2. Cliquez sur "Inscription" 
-3. Remplissez le formulaire avec vos informations
-4. Confirmez votre compte et connectez-vous
-
-#### 2. Créer des flashcards
-1. Accédez à l'onglet "Flashcards" 
-2. Cliquez sur "Nouvelle Flashcard"
-3. Saisissez votre question et réponse
-4. Ajoutez une catégorie et des tags (optionnel)
-5. Sauvegardez
-
-#### 3. Réviser avec la répétition espacée
-1. Allez dans "Session d'étude"
-2. Révisez les cartes présentées
-3. Évaluez la difficulté (Difficile/Moyen/Facile/Parfait)
-4. L'algorithme optimise automatiquement les prochaines révisions
-
-#### 4. Utiliser le timer Pomodoro
-1. Accédez à l'onglet "Pomodoro"
-2. Configurez le type de session (25min travail / 5min pause)
-3. Ajoutez un sujet d'étude (optionnel)
-4. Lancez le timer et concentrez-vous
-5. Prenez les pauses recommandées
-
-### Pour les Administrateurs
-
-#### 1. Accès au panneau admin
-1. Connectez-vous avec un compte administrateur
-2. Accédez à l'onglet "Administration"
-
-#### 2. Gestion des utilisateurs
-- Visualisez la liste complète des utilisateurs
-- Consultez leurs statistiques d'utilisation
-- Recherchez des utilisateurs spécifiques
-
-#### 3. Analyse des données
-- Consultez les statistiques globales de la plateforme
-- Identifiez les utilisateurs les plus actifs
-- Surveillez l'engagement général
-
-## 🔧 Configuration technique
+## Configuration Supabase
 
 ### Variables d'environnement requises
-```
-SUPABASE_URL=votre_url_supabase
-SUPABASE_ANON_KEY=votre_cle_anonyme
-SUPABASE_SERVICE_ROLE_KEY=votre_cle_service_role
-```
+- `VITE_SUPABASE_URL`: URL de votre projet Supabase
+- `VITE_SUPABASE_ANON_KEY`: Clé publique anonyme
+- `VITE_SUPABASE_SERVICE_ROLE_KEY`: Clé de service (pour les fonctions backend)
 
-### Structure de la base de données
-L'application utilise une table KV store flexible qui stocke :
-- Profils utilisateurs
-- Flashcards
-- Sessions Pomodoro
-- Statistiques d'apprentissage
+### Base de données
+L'application utilise la table `kv_store_a068ca19` fournie par défaut pour stocker toutes les données.
 
-## 🧪 Tests
+### Authentification
+Configurez l'authentification Supabase avec les providers souhaités.
 
-### Tests manuels recommandés
-1. **Authentification** : inscription, connexion, déconnexion
-2. **Flashcards** : création, modification, suppression, révision
-3. **Pomodoro** : démarrage, pause, arrêt des sessions
-4. **Responsive** : test sur mobile et desktop
-5. **Permissions** : accès admin vs étudiant
+## Structure du projet
 
-### Tests automatisés (à implémenter)
-```bash
-# Tests unitaires
-npm run test
-
-# Tests d'intégration
-npm run test:integration
-
-# Tests e2e
-npm run test:e2e
-```
-
-## 🚀 Déploiement
-
-### Déploiement Vercel (Recommandé)
-```bash
-# Installer Vercel CLI
-npm i -g vercel
-
-# Déployer
-vercel
-
-# Configurer les variables d'environnement dans le dashboard Vercel
-```
-
-### Déploiement Netlify
-```bash
-# Build de production
-npm run build
-
-# Upload du dossier dist/ sur Netlify
-```
-
-## 🔒 Sécurité
-
-### Mesures implémentées
-- Authentification sécurisée via Supabase Auth
-- Validation des données côté serveur
-- Séparation des rôles (étudiant/admin)
-- Chiffrement des communications (HTTPS)
-- Validation des tokens d'accès
-
-### Bonnes pratiques
-- Ne jamais exposer les clés de service côté client
-- Valider toutes les entrées utilisateur
-- Implémenter la limitation de taux (rate limiting)
-- Auditer régulièrement les accès admin
-
-## 📞 Support
-
-### Compte de test
-Pour tester les fonctionnalités administrateur :
-- **Email** : admin@learnsmart.com
-- **Mot de passe** : admin123
-
-### Documentation API
-Les endpoints REST sont documentés dans le code serveur (`/supabase/functions/server/index.tsx`)
-
-### Résolution de problèmes
-1. **Problèmes de connexion** : Vérifiez vos identifiants
-2. **Flashcards qui ne se chargent pas** : Vérifiez la connexion internet
-3. **Erreurs d'authentification** : Videz le cache du navigateur
-4. **Problèmes de performance** : Fermez les onglets inutiles
-
-## 🤝 Contribution
-
-### Structure du projet
 ```
 ├── components/          # Composants React
-├── supabase/functions/  # Backend API
-├── styles/             # Styles CSS/Tailwind
+│   ├── auth/           # Authentification
+│   ├── dashboard/      # Tableau de bord
+│   ├── flashcards/     # Gestion des flashcards
+│   ├── pomodoro/       # Timer Pomodoro
+│   └── ui/             # Composants UI (Shadcn)
+├── supabase/           # Fonctions backend
 ├── utils/              # Utilitaires
-└── README.md           # Documentation
+└── styles/             # Styles globaux
 ```
 
-### Conventions de code
-- TypeScript strict activé
-- ESLint + Prettier pour le formatage
-- Commits conventionnels (feat:, fix:, docs:)
-- Tests requis pour les nouvelles fonctionnalités
+## Technologies utilisées
 
-## 📄 Licence
+- **Frontend**: React 18, TypeScript, Tailwind CSS v4
+- **UI**: Shadcn/ui, Radix UI, Lucide Icons
+- **Backend**: Supabase (Auth, Database, Functions)
+- **Build**: Vite
+- **Graphiques**: Recharts
+- **Notifications**: Sonner, Web Push API
 
-Ce projet est sous licence MIT. Voir le fichier LICENSE pour plus de détails.
+## Compte administrateur
 
-## 🙏 Remerciements
+Un compte administrateur est automatiquement créé :
+- **Email**: admin@learnsmart.com
+- **Mot de passe**: admin123
 
-- **Supabase** pour l'infrastructure backend
-- **Tailwind CSS** pour le système de design
-- **Lucide React** pour les icônes
-- **Algorithme SM-2** pour la répétition espacée
-- **Technique Pomodoro** de Francesco Cirillo
+## Développement
+
+Le projet utilise :
+- ESLint pour le linting
+- TypeScript pour la vérification de types
+- Prettier pour le formatage (optionnel)
+
+```bash
+# Vérification des types
+npm run type-check
+
+# Linting
+npm run lint
+```
+
+## Licence
+
+Ce projet est privé et propriétaire.
