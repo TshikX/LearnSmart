@@ -1,0 +1,9 @@
+{
+  "name": "LearnSmart",
+  "short_name": "LearnSmart",
+  "description": "Plateforme de révision intelligente",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#030213"
+}

@@ -1,0 +1,18 @@
+import { createClient } from '@supabase/supabase-js';
+import { projectId, publicAnonKey } from './info';
+
+// Instance singleton du client Supabase
+let supabaseClient: ReturnType<typeof createClient> | null = null;
+
+export function getSupabaseClient() {
+  if (!supabaseClient) {
+    supabaseClient = createClient(
+      `https://${projectId}.supabase.co`,
+      publicAnonKey
+    );
+  }
+  return supabaseClient;
+}
+
+// Export par défaut pour la compatibilité
+export default getSupabaseClient();
